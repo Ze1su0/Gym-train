@@ -1,1163 +1,719 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ROAD TO 100KG — Дневник тренировок</title>
-  <!-- Telegram WebApp SDK -->
+  <title>Протокол: Тоджи Фушигуро</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            bgMain: '#0d0f12',
-            bgCard: '#161a20',
-            bgElevated: '#1e232b',
-            accent: '#e63946',
-            accentHover: '#ff4757',
-            success: '#10b981',
-            borderSubtle: '#262c36',
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --card-border: #202636;
+      --accent: #7c3aed;
+      --accent-glow: rgba(124, 58, 237, 0.25);
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
+
     body {
-      background-color: #0d0f12;
-      color: #f3f4f6;
-      font-family: 'Inter', sans-serif;
-      overscroll-behavior-y: none;
-      padding-bottom: 110px;
-    }
-    /* Hide scrollbars cleanly */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Custom subtle animations */
-    @keyframes pulse-border {
-      0%, 100% { border-color: rgba(230, 57, 70, 0.5); }
-      50% { border-color: rgba(230, 57, 70, 1); }
-    }
-    .timer-active-ring {
-      animation: pulse-border 1.5s infinite;
-    }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
       margin: 0;
+      padding: 14px 14px 96px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .header {
+      background: linear-gradient(145deg, #161b29 0%, #10131c 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff 0%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.18);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 58, 237, 0.4);
+    }
+
+    .goal-box {
+      background: #0d1017;
+      border: 1px solid #1e2433;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .goal-top span:first-child {
+      color: var(--muted);
+    }
+
+    .goal-val {
+      font-weight: 800;
+      color: #e9d5ff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #1c2230;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .shift-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .shift-btn {
+      background: #0e121b;
+      border: 1px solid #22293a;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .shift-btn.active {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .days-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .day-tab.active {
+      background: #1b162e;
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .day-tab .d-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .day-tab .d-sub {
+      display: block;
+      font-size: 10px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .day-note {
+      font-size: 12px;
+      color: #c4b5fd;
+      background: rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .ex-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ex-card.priority {
+      border-color: rgba(124, 58, 237, 0.55);
+      background: linear-gradient(180deg, #171526 0%, #131722 100%);
+    }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ex-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .ex-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .ex-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #1e2433;
+      color: #d1d5db;
+      white-space: nowrap;
+    }
+
+    .ex-card.priority .ex-tag {
+      background: rgba(124, 58, 237, 0.25);
+      color: #ddd6fe;
+    }
+
+    .sets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 40px;
+      align-items: center;
+      gap: 6px;
+      background: #0d1017;
+      border: 1px solid #1e2433;
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .set-row.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .set-idx {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #151a26;
+      border-radius: 8px;
+      padding: 3px 5px;
+    }
+
+    .ctrl button {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: #22293a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl span {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .check-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #2a3246;
+      background: #161b28;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .set-row.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--card-border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .timer-btn {
+      background: #191f2e;
+      border: 1px solid #2b344b;
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 96px;
+      cursor: pointer;
+    }
+
+    .timer-btn.running {
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+
+    .finish-btn {
+      flex: 1;
+      background: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
+      border: none;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .history-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .history-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    .hist-item {
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e2433;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .hist-item:last-child {
+      border-bottom: none;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-accent selection:text-white">
+<body>
 
-  <!-- TOP HEADER & DASHBOARD -->
-  <header class="sticky top-0 z-30 bg-bgMain/95 backdrop-blur-md border-b border-borderSubtle px-4 pt-3 pb-3">
-    <div class="max-w-lg mx-auto">
-      <div class="flex items-center justify-between mb-2.5">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-accent/15 border border-accent/40 flex items-center justify-center text-accent font-extrabold text-sm">
-            100
-          </div>
-          <div>
-            <h1 class="text-sm font-extrabold tracking-wide uppercase text-white leading-tight">FullBody 24/72</h1>
-            <p class="text-[11px] text-gray-400" id="headerSubtitle">Цикл 3 дня • Путь к сотке</p>
-          </div>
-        </div>
-
-        <!-- Body Weight Pill -->
-        <button onclick="openWeightModal()" class="flex items-center gap-1.5 bg-bgCard hover:bg-bgElevated border border-borderSubtle rounded-xl px-2.5 py-1.5 transition active:scale-95">
-          <span class="text-[11px] text-gray-400">Вес:</span>
-          <span class="font-mono text-xs font-bold text-white" id="bodyWeightDisplay">73.0 кг</span>
-          <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-        </button>
-      </div>
-
-      <!-- Road to 100kg Bench Press Progress Card -->
-      <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3 shadow-lg">
-        <div class="flex items-center justify-between mb-1.5">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-gray-300">Жим лёжа (Цель: 100 кг)</span>
-            <button onclick="openBenchCalcModal()" class="text-[10px] bg-bgElevated hover:bg-borderSubtle text-gray-300 px-2 py-0.5 rounded-md border border-borderSubtle transition">
-              Разминка %
-            </button>
-          </div>
-          <button onclick="openMaxBenchModal()" class="flex items-center gap-1 font-mono text-sm font-extrabold text-accent">
-            <span id="currentBenchMax">92.5</span><span>кг</span>
-            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          </button>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="w-full h-2.5 bg-bgMain rounded-full overflow-hidden border border-borderSubtle/80 p-0.5">
-          <div id="benchProgressBar" class="h-full bg-gradient-to-r from-red-700 via-accent to-orange-500 rounded-full transition-all duration-500" style="width: 92.5%;"></div>
-        </div>
-        <div class="flex justify-between items-center mt-1.5 text-[10px] text-gray-400">
-          <span>Прогресс: <strong class="text-gray-200" id="benchPercentText">92.5%</strong></span>
-          <span id="benchRemainingText">Осталось: 7.5 кг</span>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs: Day 1, Day 2, Day 3, History -->
-      <nav class="grid grid-cols-4 gap-1.5 mt-3 bg-bgCard p-1 rounded-xl border border-borderSubtle">
-        <button onclick="switchTab('day1')" id="tab-day1" class="tab-btn py-2 rounded-lg text-xs font-bold transition">День 1</button>
-        <button onclick="switchTab('day2')" id="tab-day2" class="tab-btn py-2 rounded-lg text-xs font-bold transition">День 2 🔥</button>
-        <button onclick="switchTab('day3')" id="tab-day3" class="tab-btn py-2 rounded-lg text-xs font-bold transition">День 3</button>
-        <button onclick="switchTab('history')" id="tab-history" class="tab-btn py-2 rounded-lg text-xs font-bold transition">История</button>
-      </nav>
+  <div class="header">
+    <div class="title-row">
+      <div class="title">Протокол: Тоджи Фушигуро</div>
+      <div class="badge">3×7 • Фулбоди</div>
     </div>
-  </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="max-w-lg mx-auto px-4 pt-3">
-
-    <!-- WORKOUT VIEW (Days 1, 2, 3) -->
-    <section id="workoutView">
-      <!-- Day Focus Banner & 24/72 Shift Selector -->
-      <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3.5 mb-3">
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div>
-            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent/15 text-accent mb-1" id="dayBadge">День 1 из 3</span>
-            <h2 class="text-base font-extrabold text-white" id="dayTitle">Верх груди и спина</h2>
-            <p class="text-xs text-gray-400 mt-0.5" id="daySubtitle">7 упражнений • 3 рабочих подхода</p>
-          </div>
-          <div class="text-right">
-            <div class="text-[11px] text-gray-400">Выполнено</div>
-            <div class="font-mono text-base font-extrabold text-success" id="workoutCompletionCount">0 / 21</div>
-          </div>
-        </div>
-
-        <!-- 24/72 Shift Status Toggle -->
-        <div>
-          <label class="block text-[11px] text-gray-400 mb-1.5 font-medium">Состояние по графику 24/72:</label>
-          <div class="grid grid-cols-3 gap-1.5" id="shiftSelector">
-            <button type="button" onclick="setShiftStatus('after_shift')" data-shift="after_shift" class="shift-btn py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition text-center">
-              🛌 После смены
-            </button>
-            <button type="button" onclick="setShiftStatus('day_off')" data-shift="day_off" class="shift-btn py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition text-center">
-              ⚡ Выходной
-            </button>
-            <button type="button" onclick="setShiftStatus('before_shift')" data-shift="before_shift" class="shift-btn py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition text-center">
-              🛡️ Перед сменой
-            </button>
-          </div>
-        </div>
+    <div class="goal-box">
+      <div class="goal-top">
+        <span>Рубеж жима штанги (100 кг)</span>
+        <span class="goal-val" id="benchRecordText">50 кг / 100 кг</span>
       </div>
-
-      <!-- Exercise Cards List -->
-      <div id="exercisesContainer" class="space-y-3"></div>
-
-      <!-- Finish & Save Workout Button -->
-      <div class="mt-5 mb-4">
-        <button onclick="finishWorkout()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-accent to-red-600 hover:from-accentHover hover:to-red-500 text-white font-extrabold text-sm shadow-lg shadow-accent/20 active:scale-[0.99] transition flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>Завершить тренировку и сохранить</span>
-        </button>
-        <p class="text-center text-[11px] text-gray-500 mt-2">Веса автоматически обновятся как «Прошлый раз» для следующего круга</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="benchProgressFill" style="width: 50%;"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- HISTORY & BACKUP VIEW -->
-    <section id="historyView" class="hidden space-y-4">
-      <!-- Stats Summary -->
-      <div class="grid grid-cols-3 gap-2">
-        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-400">Тренировок</div>
-          <div class="font-mono text-lg font-extrabold text-white mt-0.5" id="statTotalWorkouts">0</div>
-        </div>
-        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-400">Макс. жим</div>
-          <div class="font-mono text-lg font-extrabold text-accent mt-0.5" id="statMaxBench">92.5 кг</div>
-        </div>
-        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-400">Свой вес</div>
-          <div class="font-mono text-lg font-extrabold text-success mt-0.5" id="statBodyWeight">73.0 кг</div>
-        </div>
-      </div>
-
-      <!-- Backup & Export Controls -->
-      <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Резервная копия и отчёт</h3>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="copySummaryReport()" class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-borderSubtle border border-borderSubtle text-xs font-semibold text-white transition flex items-center justify-center gap-1.5">
-            <span>📋 Скопировать отчёт</span>
-          </button>
-          <button onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-borderSubtle border border-borderSubtle text-xs font-semibold text-white transition flex items-center justify-center gap-1.5">
-            <span>💾 Скачать JSON</span>
-          </button>
-        </div>
-        <div class="mt-2">
-          <label class="w-full py-2 px-3 rounded-xl border border-dashed border-borderSubtle hover:border-gray-500 text-[11px] text-gray-400 hover:text-gray-200 transition flex items-center justify-center cursor-pointer">
-            <span>📂 Восстановить из файла JSON</span>
-            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-          </label>
-        </div>
-      </div>
-
-      <!-- Completed Workouts List -->
-      <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 px-1">Журнал тренировок</h3>
-        <div id="historyList" class="space-y-2.5"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- STICKY BOTTOM REST TIMER BAR -->
-  <div class="fixed bottom-0 left-0 right-0 z-40 bg-bgCard/95 backdrop-blur-lg border-t border-borderSubtle px-4 py-2.5 shadow-2xl" id="timerBar">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <!-- Live Countdown Display -->
-      <div class="flex items-center gap-2.5">
-        <div id="timerDisplayBox" class="bg-bgMain border border-borderSubtle rounded-xl px-3 py-1.5 min-w-[84px] text-center transition">
-          <div class="text-[9px] uppercase tracking-wider text-gray-400 font-semibold" id="timerStatusLabel">Отдых</div>
-          <div class="font-mono text-lg font-extrabold text-white leading-none mt-0.5" id="timerCountdown">01:30</div>
-        </div>
-
-        <!-- Quick Controls when running or paused -->
-        <div class="flex items-center gap-1">
-          <button onclick="toggleTimerPause()" id="timerPauseBtn" class="p-2 rounded-xl bg-bgElevated hover:bg-borderSubtle border border-borderSubtle text-gray-200 transition active:scale-95" title="Старт/Пауза">
-            <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-            <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
-          </button>
-          <button onclick="addTimerSeconds(15)" class="px-2 py-2 rounded-xl bg-bgElevated hover:bg-borderSubtle border border-borderSubtle font-mono text-[11px] font-bold text-gray-300 transition active:scale-95">
-            +15с
-          </button>
-        </div>
-      </div>
-
-      <!-- Preset Buttons -->
-      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <button onclick="startRestTimer(60)" class="px-2.5 py-2 rounded-xl bg-bgElevated hover:bg-accent hover:text-white border border-borderSubtle font-mono text-xs font-bold text-gray-300 transition active:scale-95">60с</button>
-        <button onclick="startRestTimer(90)" class="px-2.5 py-2 rounded-xl bg-bgElevated hover:bg-accent hover:text-white border border-borderSubtle font-mono text-xs font-bold text-gray-300 transition active:scale-95">90с</button>
-        <button onclick="startRestTimer(120)" class="px-2.5 py-2 rounded-xl bg-bgElevated hover:bg-accent hover:text-white border border-borderSubtle font-mono text-xs font-bold text-gray-300 transition active:scale-95">2м</button>
-        <button onclick="startRestTimer(180)" class="px-2.5 py-2 rounded-xl bg-bgElevated hover:bg-accent hover:text-white border border-borderSubtle font-mono text-xs font-bold text-gray-300 transition active:scale-95">3м</button>
-      </div>
+    <div class="shift-row">
+      <button class="shift-btn active" data-shift="Свежий / Отдых">⚡ Свежий</button>
+      <button class="shift-btn" data-shift="После смены 24ч">🩺 После смены</button>
+      <button class="shift-btn" data-shift="Перед сменой">🛡️ Перед сменой</button>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION BANNER (Replaces alert) -->
-  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-bgElevated border border-accent/60 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw]">
-    <span id="toastIcon">✅</span>
-    <span id="toastMessage">Сохранено</span>
-  </div>
-
-  <!-- MODAL: EDIT MAX BENCH PRESS -->
-  <div id="maxBenchModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 w-full max-w-sm shadow-2xl">
-      <h3 class="text-base font-extrabold text-white mb-1">Текущий максимум в жиме лёжа</h3>
-      <p class="text-xs text-gray-400 mb-4">Укажи свой лучший результат на 1–2 повторения для расчёта прогресса до 100 кг.</p>
-      <div class="flex items-center justify-center gap-3 mb-5">
-        <button onclick="adjustModalInput('maxBenchInput', -1.25)" class="w-11 h-11 rounded-xl bg-bgElevated border border-borderSubtle text-lg font-bold text-white active:scale-95">−</button>
-        <input type="number" step="0.5" id="maxBenchInput" class="w-28 text-center font-mono text-2xl font-extrabold bg-bgMain border border-borderSubtle rounded-xl py-2 text-white focus:outline-none focus:border-accent" />
-        <button onclick="adjustModalInput('maxBenchInput', 1.25)" class="w-11 h-11 rounded-xl bg-bgElevated border border-borderSubtle text-lg font-bold text-white active:scale-95">+</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeModal('maxBenchModal')" class="py-2.5 rounded-xl bg-bgElevated text-xs font-bold text-gray-300">Отмена</button>
-        <button onclick="saveMaxBench()" class="py-2.5 rounded-xl bg-accent text-xs font-bold text-white">Сохранить</button>
-      </div>
+  <div class="days-tabs">
+    <div class="day-tab active" data-day="1">
+      <span class="d-num">День 1</span>
+      <span class="d-sub">Верх + Ширина</span>
+    </div>
+    <div class="day-tab" data-day="2">
+      <span class="d-num">День 2</span>
+      <span class="d-sub">Жим + Задн. цепь</span>
+    </div>
+    <div class="day-tab" data-day="3">
+      <span class="d-num">День 3</span>
+      <span class="d-sub">Гантели + Баланс</span>
     </div>
   </div>
 
-  <!-- MODAL: EDIT BODY WEIGHT -->
-  <div id="weightModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 w-full max-w-sm shadow-2xl">
-      <h3 class="text-base font-extrabold text-white mb-1">Собственный вес</h3>
-      <p class="text-xs text-gray-400 mb-4">Цель: качественный набор до 75–80 кг для роста силовых показателей.</p>
-      <div class="flex items-center justify-center gap-3 mb-5">
-        <button onclick="adjustModalInput('bodyWeightInput', -0.2)" class="w-11 h-11 rounded-xl bg-bgElevated border border-borderSubtle text-lg font-bold text-white active:scale-95">−</button>
-        <input type="number" step="0.1" id="bodyWeightInput" class="w-28 text-center font-mono text-2xl font-extrabold bg-bgMain border border-borderSubtle rounded-xl py-2 text-white focus:outline-none focus:border-accent" />
-        <button onclick="adjustModalInput('bodyWeightInput', 0.2)" class="w-11 h-11 rounded-xl bg-bgElevated border border-borderSubtle text-lg font-bold text-white active:scale-95">+</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeModal('weightModal')" class="py-2.5 rounded-xl bg-bgElevated text-xs font-bold text-gray-300">Отмена</button>
-        <button onclick="saveBodyWeight()" class="py-2.5 rounded-xl bg-accent text-xs font-bold text-white">Сохранить</button>
-      </div>
-    </div>
+  <div class="day-note" id="dayNote"></div>
+  <div id="exercisesContainer"></div>
+
+  <div class="history-box">
+    <div class="history-title">Журнал выполненных сессий</div>
+    <div id="historyList"></div>
   </div>
 
-  <!-- MODAL: BENCH PRESS WARMUP & WORKING WEIGHT CALCULATOR -->
-  <div id="benchCalcModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 w-full max-w-sm shadow-2xl">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="text-base font-extrabold text-white">Раскладка жима (День 2)</h3>
-        <button onclick="closeModal('benchCalcModal')" class="text-gray-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
-      </div>
-      <p class="text-xs text-gray-400 mb-3">Расчёт от твоего максимума (<span id="calcBaseMax" class="text-white font-bold">92.5 кг</span>) с округлением до 2.5 кг:</p>
-      <div id="benchCalcRows" class="space-y-2 mb-4 text-xs"></div>
-      <button onclick="closeModal('benchCalcModal')" class="w-full py-2.5 rounded-xl bg-bgElevated hover:bg-borderSubtle text-xs font-bold text-white">Понятно, в бой</button>
-    </div>
-  </div>
-
-  <!-- MODAL: EXERCISE NOTE -->
-  <div id="noteModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 w-full max-w-sm shadow-2xl">
-      <h3 class="text-sm font-extrabold text-white mb-1" id="noteModalTitle">Заметка к упражнению</h3>
-      <p class="text-[11px] text-gray-400 mb-3">Настройки тренажёра, ширина хвата или самочувствие плеч:</p>
-      <textarea id="noteModalInput" rows="3" placeholder="Например: сиденье на 4, хват по рискам..." class="w-full bg-bgMain border border-borderSubtle rounded-xl p-3 text-xs text-white focus:outline-none focus:border-accent mb-4"></textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeModal('noteModal')" class="py-2.5 rounded-xl bg-bgElevated text-xs font-bold text-gray-300">Отмена</button>
-        <button onclick="saveExerciseNote()" class="py-2.5 rounded-xl bg-accent text-xs font-bold text-white">Сохранить</button>
-      </div>
-    </div>
+  <div class="bottom-bar">
+    <button class="timer-btn" id="timerBtn">⏱ 90 сек</button>
+    <button class="finish-btn" id="finishBtn">Завершить тренировку</button>
   </div>
 
   <script>
-    /**
-     * ============================================================================
-     * INITIAL PROGRAM DATA (Tailored 3-Day Full Body for 24/72 Shift & 100kg Bench)
-     * ============================================================================
-     */
-    const PROGRAM_TEMPLATE = {
-      day1: {
-        id: 'day1',
-        badge: 'День 1 из 3',
-        title: 'Верх груди и спина',
-        subtitle: '7 упражнений • Гантели 45° + вертикальная/горизонтальная тяга',
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const PROGRAM = {
+      1: {
+        note: "Фокус: V-силуэт, верх груди и ширина спины. Строго по 3 рабочих подхода, 1–2 повтора в запасе.",
         exercises: [
-          { id: 'd1_e1', name: 'Жим гантелей 45°', step: 2, defaultWeight: 28, defaultReps: 10, note: 'Вес одной гантели' },
-          { id: 'd1_e2', name: 'Гравитрон подтягивания', step: 5, defaultWeight: 25, defaultReps: 10, note: 'Противовес в кг (чем меньше, тем сложнее)' },
-          { id: 'd1_e3', name: 'Жим ногами', step: 5, defaultWeight: 120, defaultReps: 12, note: 'Не отрывать таз в нижней точке' },
-          { id: 'd1_e4', name: 'Бицепс бедра стоя', step: 2.5, defaultWeight: 25, defaultReps: 12, note: 'На каждую ногу поочерёдно' },
-          { id: 'd1_e5', name: 'Штанга EZ на бицепс', step: 2.5, defaultWeight: 30, defaultReps: 10, note: 'Локти зафиксированы у корпуса' },
-          { id: 'd1_e6', name: 'Жим сидя на плечи', step: 2, defaultWeight: 20, defaultReps: 10, note: 'В тренажёре или гантелями' },
-          { id: 'd1_e7', name: 'Тяга горизонтального блока', step: 5, defaultWeight: 50, defaultReps: 10, note: 'Заменили 2-й вертикальный блок для толщины спины' }
+          { id: "d1_incline_db", name: "Жим гантелей под углом 45°", target: "3×8–10", defaultW: 20, defaultR: 10, step: 2, priority: true },
+          { id: "d1_pullups", name: "Подтягивания в гравитроне / свои", target: "3×8–10", defaultW: 25, defaultR: 10, step: 5, priority: true },
+          { id: "d1_legpress", name: "Жим ногами в тренажёре", target: "3×10–12", defaultW: 120, defaultR: 12, step: 10, priority: false },
+          { id: "d1_legcurl_stand", name: "Сгибание ног стоя (бицепс бедра)", target: "3×10–12", defaultW: 20, defaultR: 12, step: 5, priority: false },
+          { id: "d1_ez_curl", name: "Подъём EZ-штанги на бицепс", target: "3×8–10", defaultW: 25, defaultR: 10, step: 2.5, priority: false },
+          { id: "d1_shoulder_press", name: "Жим сидя на плечи (гантели/тренажёр)", target: "3×10", defaultW: 16, defaultR: 10, step: 2, priority: false },
+          { id: "d1_row_cable", name: "Тяга горизонтального блока к поясу", target: "3×10–12", defaultW: 45, defaultR: 12, step: 5, priority: false }
         ]
       },
-      day2: {
-        id: 'day2',
-        badge: 'День 2 из 3 • Главный жим',
-        title: 'Жим 100 кг и толщина спины',
-        subtitle: '7 упражнений • Тяжёлая штанга первым номером',
+      2: {
+        note: "Фокус: силовой жим штанги, задняя цепь (гиперэкстензия 45°) и средняя дельта в блоке.",
         exercises: [
-          { id: 'd2_e1', name: 'Жим штанги лёжа (горизонтальный)', step: 1.25, defaultWeight: 82.5, defaultReps: 6, isMainBench: true, note: 'Свод лопаток, мост, мощный срыв с груди' },
-          { id: 'd2_e2', name: 'Тяга горизонтального блока (к поясу)', step: 5, defaultWeight: 55, defaultReps: 10, note: 'Пауза 1 сек в пиковой точке' },
-          { id: 'd2_e3', name: 'Разгибание ног сидя', step: 5, defaultWeight: 45, defaultReps: 12, note: 'Без осевой нагрузки на спину' },
-          { id: 'd2_e4', name: 'Румынская тяга с гантелями/штангой', step: 2.5, defaultWeight: 60, defaultReps: 10, note: 'Растяжение задней поверхности бедра' },
-          { id: 'd2_e5', name: 'Махи гантелями в стороны', step: 1, defaultWeight: 10, defaultReps: 12, note: 'На среднюю дельту без читинга' },
-          { id: 'd2_e6', name: 'Французский жим с EZ-штангой', step: 2.5, defaultWeight: 27.5, defaultReps: 10, note: 'Сила трицепса для дожима 100 кг' },
-          { id: 'd2_e7', name: 'Подъём гантелей на бицепс (молотки)', step: 2, defaultWeight: 16, defaultReps: 10, note: 'Плюс к силе хвата и предплечий' }
+          { id: "d2_bench", name: "Жим штанги лёжа (горизонтальный)", target: "3×5–8", defaultW: 50, defaultR: 8, step: 2.5, priority: true, isBench: true },
+          { id: "d2_row_cable", name: "Тяга горизонтального блока к поясу", target: "3×8–10", defaultW: 45, defaultR: 10, step: 5, priority: true },
+          { id: "d2_legext", name: "Разгибание ног сидя", target: "3×10–12", defaultW: 40, defaultR: 12, step: 5, priority: false },
+          { id: "d2_hyper45", name: "Гиперэкстензия под 45° (с блином)", target: "3×10–12", defaultW: 20, defaultR: 10, step: 5, priority: false },
+          { id: "d2_cable_lat", name: "Отведения одной рукой в нижнем блоке", target: "3×12–15", defaultW: 5, defaultR: 12, step: 2.5, priority: false },
+          { id: "d2_triceps", name: "Разгибание на трицепс в блоке / EZ", target: "3×10–12", defaultW: 25, defaultR: 12, step: 2.5, priority: false },
+          { id: "d2_hammer", name: "Подъём гантелей «молотки» (предплечья)", target: "3×10", defaultW: 14, defaultR: 10, step: 2, priority: false }
         ]
       },
-      day3: {
-        id: 'day3',
-        badge: 'День 3 из 3',
-        title: 'Горизонтальные гантели и баланс',
-        subtitle: '7 упражнений • Объём грудных без перегруза плеч',
+      3: {
+        note: "Фокус: горизонтальные гантели, вертикальная тяга и взрывная плотность без перегруза ЦНС.",
         exercises: [
-          { id: 'd3_e1', name: 'Жим гантелей лёжа (горизонтально)', step: 2, defaultWeight: 32, defaultReps: 10, note: 'Вес одной гантели, глубокое растяжение' },
-          { id: 'd3_e2', name: 'Тяга верхнего блока', step: 5, defaultWeight: 55, defaultReps: 10, note: 'Широким или параллельным хватом' },
-          { id: 'd3_e3', name: 'Приседания в Смите / гакк-присед', step: 5, defaultWeight: 70, defaultReps: 8, note: 'Умеренный вес, контроль техники' },
-          { id: 'd3_e4', name: 'Сгибание ног лёжа', step: 5, defaultWeight: 35, defaultReps: 12, note: 'Бицепс бедра' },
-          { id: 'd3_e5', name: 'Отжимания на брусьях', step: 2.5, defaultWeight: 0, defaultReps: 10, note: '0 = свой вес, или укажи доп. вес / гравитрон' },
-          { id: 'd3_e6', name: 'Отведения на заднюю дельту / тяга к подбородку', step: 2.5, defaultWeight: 25, defaultReps: 12, note: 'Здоровье плечевых суставов' },
-          { id: 'd3_e7', name: 'Сгибание рук с EZ-штангой на бицепс', step: 2.5, defaultWeight: 30, defaultReps: 10, note: 'Контролируемый негатив' }
+          { id: "d3_flat_db", name: "Жим гантелей лёжа (горизонтальный)", target: "3×8–10", defaultW: 22, defaultR: 10, step: 2, priority: true },
+          { id: "d3_latpull", name: "Тяга верхнего блока к груди", target: "3×8–10", defaultW: 50, defaultR: 10, step: 5, priority: true },
+          { id: "d3_smith_squat", name: "Приседания в Смите / гакк-присед", target: "3×8–10", defaultW: 60, defaultR: 10, step: 5, priority: false },
+          { id: "d3_legcurl_lying", name: "Сгибание ног лёжа", target: "3×10–12", defaultW: 30, defaultR: 12, step: 5, priority: false },
+          { id: "d3_dips", name: "Отжимания на брусьях", target: "3×8–10", defaultW: 0, defaultR: 10, step: 5, priority: false },
+          { id: "d3_rear_delt", name: "Отведения на заднюю дельту в тренажёре", target: "3×12–15", defaultW: 25, defaultR: 15, step: 5, priority: false },
+          { id: "d3_ez_curl", name: "Подъём EZ-штанги на бицепс", target: "3×8–10", defaultW: 25, defaultR: 10, step: 2.5, priority: false }
         ]
       }
     };
 
-    /**
-     * ============================================================================
-     * STATE MANAGEMENT & TELEGRAM CLOUD STORAGE + LOCALSTORAGE FALLBACK
-     * ============================================================================
-     */
-    const STORAGE_KEY = 'fb100_tracker_state_v1';
-
-    let appState = {
-      activeTab: 'day1',
-      maxBench: 92.5,
-      bodyWeight: 73.0,
-      shiftStatus: 'day_off', // 'after_shift' | 'day_off' | 'before_shift'
-      activeSessions: {}, // Current uncompleted/active sets per day
-      lastPerformance: {}, // { exerciseId: { summary: "90 кг × 6", sets: [{weight, reps}, ...] } }
-      notes: {}, // { exerciseId: "custom note" }
-      history: [] // Array of completed workout logs
+    const STORAGE_KEY = "gym_100kg_state_v1";
+    let state = {
+      activeDay: 2,
+      shift: "Свежий / Отдых",
+      benchMax: 50,
+      weights: {},
+      reps: {},
+      done: {},
+      history: []
     };
 
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-
-    function triggerHaptic(type = 'light') {
+    function loadState() {
       try {
-        if (tg && tg.HapticFeedback) {
-          if (type === 'success' || type === 'warning' || type === 'error') {
-            tg.HapticFeedback.notificationOccurred(type);
-          } else {
-            tg.HapticFeedback.impactOccurred(type);
-          }
-        } else if (navigator.vibrate) {
-          navigator.vibrate(type === 'heavy' ? 45 : 20);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
         }
       } catch (e) {}
     }
 
     function saveState() {
-      const serialized = JSON.stringify(appState);
       try {
-        localStorage.setItem(STORAGE_KEY, serialized);
-      } catch (e) {
-        console.warn('localStorage save error:', e);
-      }
-      // Also sync to Telegram CloudStorage if running inside Telegram
-      if (tg && tg.CloudStorage) {
-        try {
-          tg.CloudStorage.setItem(STORAGE_KEY, serialized, (err) => {
-            if (err) console.warn('TG CloudStorage error:', err);
-          });
-        } catch (e) {}
-      }
-    }
-
-    function loadState(callback) {
-      // First load immediately from localStorage for zero-latency boot
-      try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          appState = { ...appState, ...JSON.parse(localRaw) };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (tg && tg.CloudStorage) {
+          tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
       } catch (e) {}
-
-      // Then check Telegram CloudStorage to merge newer cloud data if present
-      if (tg && tg.CloudStorage) {
-        try {
-          tg.CloudStorage.getItem(STORAGE_KEY, (err, cloudRaw) => {
-            if (!err && cloudRaw) {
-              try {
-                const parsedCloud = JSON.parse(cloudRaw);
-                // Use cloud state if local had no history or cloud has more history
-                if (!localStorage.getItem(STORAGE_KEY) || (parsedCloud.history && parsedCloud.history.length >= (appState.history || []).length)) {
-                  appState = { ...appState, ...parsedCloud };
-                }
-              } catch (parseErr) {}
-            }
-            callback();
-          });
-          return;
-        } catch (e) {}
-      }
-      callback();
     }
 
-    /**
-     * ============================================================================
-     * INITIALIZE ACTIVE SESSION SETS FOR A DAY
-     * ============================================================================
-     */
-    function ensureDaySession(dayKey) {
-      if (!appState.activeSessions[dayKey]) {
-        const dayTemplate = PROGRAM_TEMPLATE[dayKey];
-        const sessionObj = {};
-        dayTemplate.exercises.forEach(ex => {
-          const prev = appState.lastPerformance[ex.id];
-          if (prev && Array.isArray(prev.sets) && prev.sets.length > 0) {
-            sessionObj[ex.id] = prev.sets.map(s => ({
-              weight: Number(s.weight),
-              reps: Number(s.reps),
-              done: false
-            }));
-          } else {
-            sessionObj[ex.id] = [
-              { weight: ex.defaultWeight, reps: ex.defaultReps, done: false },
-              { weight: ex.defaultWeight, reps: ex.defaultReps, done: false },
-              { weight: ex.defaultWeight, reps: ex.defaultReps, done: false }
-            ];
-          }
-        });
-        appState.activeSessions[dayKey] = sessionObj;
-      }
+    function updateBenchHeader() {
+      const val = Math.max(50, Number(state.benchMax) || 50);
+      const pct = Math.min(100, Math.round((val / 100) * 100));
+      document.getElementById("benchRecordText").textContent = `${val} кг / 100 кг`;
+      document.getElementById("benchProgressFill").style.width = `${pct}%`;
     }
 
-    /**
-     * ============================================================================
-     * RENDERING UI
-     * ============================================================================
-     */
-    function renderDashboard() {
-      const maxB = Number(appState.maxBench) || 92.5;
-      const bw = Number(appState.bodyWeight) || 73.0;
-      const pct = Math.min(100, Math.max(0, (maxB / 100) * 100));
-      const rem = Math.max(0, (100 - maxB)).toFixed(1);
-
-      document.getElementById('currentBenchMax').textContent = maxB % 1 === 0 ? maxB : maxB.toFixed(1);
-      document.getElementById('bodyWeightDisplay').textContent = `${bw.toFixed(1)} кг`;
-      document.getElementById('benchProgressBar').style.width = `${pct}%`;
-      document.getElementById('benchPercentText').textContent = `${pct.toFixed(1)}%`;
-      document.getElementById('benchRemainingText').textContent = maxB >= 100 ? '🔥 Цель 100 кг взята!' : `Осталось: ${rem} кг`;
-    }
-
-    function switchTab(tabKey) {
-      triggerHaptic('light');
-      appState.activeTab = tabKey;
-      saveState();
-
-      // Update Tab Styles
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-accent', 'text-white', 'shadow');
-        btn.classList.add('text-gray-400', 'hover:text-white');
+    function render() {
+      document.querySelectorAll(".day-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.day) === state.activeDay);
       });
-      const activeBtn = document.getElementById(`tab-${tabKey}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('text-gray-400', 'hover:text-white');
-        activeBtn.classList.add('bg-accent', 'text-white', 'shadow');
-      }
 
-      if (tabKey === 'history') {
-        document.getElementById('workoutView').classList.add('hidden');
-        document.getElementById('historyView').classList.remove('hidden');
-        renderHistory();
-      } else {
-        document.getElementById('historyView').classList.add('hidden');
-        document.getElementById('workoutView').classList.remove('hidden');
-        renderWorkoutDay(tabKey);
-      }
-    }
-
-    function setShiftStatus(status) {
-      triggerHaptic('light');
-      appState.shiftStatus = status;
-      saveState();
-      updateShiftButtonsUI();
-    }
-
-    function updateShiftButtonsUI() {
-      document.querySelectorAll('.shift-btn').forEach(btn => {
-        const s = btn.getAttribute('data-shift');
-        if (s === appState.shiftStatus) {
-          btn.className = 'shift-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border border-accent bg-accent/20 text-white transition text-center';
-        } else {
-          btn.className = 'shift-btn py-1.5 px-2 rounded-xl text-[11px] font-medium border border-borderSubtle bg-bgMain text-gray-400 hover:text-gray-200 transition text-center';
-        }
+      document.querySelectorAll(".shift-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.shift === state.shift);
       });
-    }
 
-    function renderWorkoutDay(dayKey) {
-      ensureDaySession(dayKey);
-      const dayData = PROGRAM_TEMPLATE[dayKey];
-      const sessionData = appState.activeSessions[dayKey];
+      const dayData = PROGRAM[state.activeDay];
+      document.getElementById("dayNote").textContent = dayData.note;
 
-      document.getElementById('dayBadge').textContent = dayData.badge;
-      document.getElementById('dayTitle').textContent = dayData.title;
-      document.getElementById('daySubtitle').textContent = dayData.subtitle;
-      updateShiftButtonsUI();
+      const container = document.getElementById("exercisesContainer");
+      container.innerHTML = "";
 
-      let totalSets = 0;
-      let doneSets = 0;
+      dayData.exercises.forEach(ex => {
+        const card = document.createElement("div");
+        card.className = "ex-card" + (ex.priority ? " priority" : "");
 
-      const container = document.getElementById('exercisesContainer');
-      container.innerHTML = '';
+        let setsHtml = "";
+        for (let s = 1; s <= 3; s++) {
+          const key = `${ex.id}_s${s}`;
+          const w = state.weights[key] !== undefined ? state.weights[key] : ex.defaultW;
+          const r = state.reps[key] !== undefined ? state.reps[key] : ex.defaultR;
+          const isDone = !!state.done[key];
 
-      dayData.exercises.forEach((ex, idx) => {
-        const sets = sessionData[ex.id] || [];
-        sets.forEach(s => {
-          totalSets++;
-          if (s.done) doneSets++;
-        });
-
-        const prevRecord = appState.lastPerformance[ex.id];
-        const prevText = prevRecord ? prevRecord.summary : `${ex.defaultWeight} кг × ${ex.defaultReps} (план)`;
-        const currentNote = appState.notes[ex.id] !== undefined ? appState.notes[ex.id] : ex.note;
-        const allExDone = sets.length > 0 && sets.every(s => s.done);
-
-        const card = document.createElement('div');
-        card.className = `bg-bgCard border ${allExDone ? 'border-success/50' : (ex.isMainBench ? 'border-accent/40' : 'border-borderSubtle')} rounded-2xl p-3.5 transition`;
-
-        let setsHtml = '';
-        sets.forEach((setObj, sIdx) => {
           setsHtml += `
-            <div class="flex items-center justify-between gap-1.5 py-1.5 ${sIdx > 0 ? 'border-t border-borderSubtle/50' : ''}">
-              <!-- Set Number -->
-              <div class="w-6 text-center font-mono text-xs font-bold ${setObj.done ? 'text-success' : 'text-gray-500'}">
-                #${sIdx + 1}
+            <div class="set-row ${isDone ? "done" : ""}">
+              <div class="set-idx">П${s}</div>
+              <div class="ctrl">
+                <button onclick="adjWeight('${ex.id}', ${s}, ${-ex.step}, ${ex.defaultW}, ${!!ex.isBench})">−</button>
+                <span>${w} кг</span>
+                <button onclick="adjWeight('${ex.id}', ${s}, ${ex.step}, ${ex.defaultW}, ${!!ex.isBench})">+</button>
               </div>
-
-              <!-- Weight Stepper -->
-              <div class="flex items-center bg-bgMain border border-borderSubtle rounded-xl p-0.5">
-                <button type="button" onclick="adjustSet('${dayKey}', '${ex.id}', ${sIdx}, 'weight', -${ex.step})" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold text-base active:scale-90">−</button>
-                <div class="w-14 text-center">
-                  <input type="number" step="0.5" value="${setObj.weight}" onchange="directInputSet('${dayKey}', '${ex.id}', ${sIdx}, 'weight', this.value)" class="w-full bg-transparent text-center font-mono text-xs font-extrabold text-white focus:outline-none" />
-                  <div class="text-[9px] text-gray-500 -mt-1">кг</div>
-                </div>
-                <button type="button" onclick="adjustSet('${dayKey}', '${ex.id}', ${sIdx}, 'weight', ${ex.step})" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold text-base active:scale-90">+</button>
+              <div class="ctrl">
+                <button onclick="adjReps('${ex.id}', ${s}, -1, ${ex.defaultR})">−</button>
+                <span>${r} повт</span>
+                <button onclick="adjReps('${ex.id}', ${s}, 1, ${ex.defaultR})">+</button>
               </div>
-
-              <!-- Reps Stepper -->
-              <div class="flex items-center bg-bgMain border border-borderSubtle rounded-xl p-0.5">
-                <button type="button" onclick="adjustSet('${dayKey}', '${ex.id}', ${sIdx}, 'reps', -1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold text-base active:scale-90">−</button>
-                <div class="w-11 text-center">
-                  <input type="number" value="${setObj.reps}" onchange="directInputSet('${dayKey}', '${ex.id}', ${sIdx}, 'reps', this.value)" class="w-full bg-transparent text-center font-mono text-xs font-extrabold text-white focus:outline-none" />
-                  <div class="text-[9px] text-gray-500 -mt-1">повт</div>
-                </div>
-                <button type="button" onclick="adjustSet('${dayKey}', '${ex.id}', ${sIdx}, 'reps', 1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold text-base active:scale-90">+</button>
-              </div>
-
-              <!-- Complete Set Checkmark Button -->
-              <button type="button" onclick="toggleSetDone('${dayKey}', '${ex.id}', ${sIdx}, ${ex.isMainBench ? 'true' : 'false'})" class="w-10 h-10 rounded-xl flex items-center justify-center border transition active:scale-90 ${setObj.done ? 'bg-success border-success text-bgMain shadow-md shadow-success/20' : 'bg-bgElevated border-borderSubtle text-gray-400 hover:border-gray-500'}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </button>
+              <button class="check-btn" onclick="toggleDone('${ex.id}', ${s}, ${ex.defaultW}, ${!!ex.isBench})">✓</button>
             </div>
           `;
-        });
+        }
 
         card.innerHTML = `
-          <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="ex-head">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono text-xs font-bold text-accent">${idx + 1}.</span>
-                <h3 class="text-sm font-bold text-white leading-snug">${ex.name}</h3>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-[11px] text-gray-400">Прошлый раз: <strong class="text-gray-200 font-mono">${prevText}</strong></span>
-              </div>
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-meta">План: ${ex.target} • Шаг: ${ex.step} кг</div>
             </div>
-            <button type="button" onclick="openNoteModal('${ex.id}', '${ex.name.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-bgElevated hover:bg-borderSubtle text-gray-400 hover:text-white transition" title="Заметка">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
-            </button>
+            <div class="ex-tag">${ex.priority ? "ОСНОВА • 3 ПОДХ." : "3 ПОДХ."}</div>
           </div>
-
-          ${currentNote ? `<div class="text-[11px] text-gray-400 bg-bgMain/80 border border-borderSubtle/60 rounded-lg px-2.5 py-1 mb-2">💡 ${currentNote}</div>` : ''}
-
-          <div class="space-y-0.5">
-            ${setsHtml}
-          </div>
-
-          <div class="flex items-center justify-between mt-2 pt-2 border-t border-borderSubtle/50">
-            <button type="button" onclick="addSetToExercise('${dayKey}', '${ex.id}')" class="text-[11px] font-semibold text-gray-400 hover:text-white flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-bgElevated transition">
-              <span>+ Подход</span>
-            </button>
-            ${sets.length > 1 ? `<button type="button" onclick="removeLastSet('${dayKey}', '${ex.id}')" class="text-[11px] text-gray-500 hover:text-red-400 py-1 px-2 rounded-lg transition">Убрать лишний</button>` : ''}
-          </div>
+          <div class="sets-list">${setsHtml}</div>
         `;
-
         container.appendChild(card);
       });
 
-      document.getElementById('workoutCompletionCount').textContent = `${doneSets} / ${totalSets}`;
+      renderHistory();
+      updateBenchHeader();
     }
 
-    /**
-     * ============================================================================
-     * INTERACTIVE SET CONTROLS
-     * ============================================================================
-     */
-    function adjustSet(dayKey, exId, setIdx, field, delta) {
-      triggerHaptic('light');
-      const setObj = appState.activeSessions[dayKey][exId][setIdx];
-      let nextVal = Number(setObj[field]) + delta;
-      if (nextVal < 0) nextVal = 0;
-      setObj[field] = field === 'weight' ? Math.round(nextVal * 100) / 100 : Math.round(nextVal);
-      saveState();
-      renderWorkoutDay(dayKey);
-    }
+    window.adjWeight = function(exId, setNum, delta, defW, isBench) {
+      const key = `${exId}_s${setNum}`;
+      const cur = state.weights[key] !== undefined ? state.weights[key] : defW;
+      const next = Math.max(0, Math.round((cur + delta) * 10) / 10);
+      state.weights[key] = next;
 
-    function directInputSet(dayKey, exId, setIdx, field, val) {
-      const parsed = parseFloat(val);
-      if (!isNaN(parsed) && parsed >= 0) {
-        appState.activeSessions[dayKey][exId][setIdx][field] = parsed;
-        saveState();
-      }
-      renderWorkoutDay(dayKey);
-    }
-
-    function toggleSetDone(dayKey, exId, setIdx, isMainBench) {
-      const setObj = appState.activeSessions[dayKey][exId][setIdx];
-      setObj.done = !setObj.done;
-
-      if (setObj.done) {
-        triggerHaptic('medium');
-        // Automatically launch rest timer (150s for heavy bench, 90s for accessories)
-        startRestTimer(isMainBench ? 150 : 90);
-
-        // Auto-update bench press PR if user logged a heavier weight than current maxBench
-        if (isMainBench && setObj.weight > appState.maxBench) {
-          appState.maxBench = setObj.weight;
-          renderDashboard();
-          showToast(`🔥 Новый рекорд в жиме: ${setObj.weight} кг!`, '🏆');
+      // Синхронизируем следующие подходы этого упражнения, если они ещё не отмечены
+      for (let s = setNum + 1; s <= 3; s++) {
+        const nextKey = `${exId}_s${s}`;
+        if (!state.done[nextKey]) {
+          state.weights[nextKey] = next;
         }
-      } else {
-        triggerHaptic('light');
       }
 
+      if (isBench && state.done[key] && next > state.benchMax) {
+        state.benchMax = next;
+      }
       saveState();
-      renderWorkoutDay(dayKey);
+      render();
+    };
+
+    window.adjReps = function(exId, setNum, delta, defR) {
+      const key = `${exId}_s${setNum}`;
+      const cur = state.reps[key] !== undefined ? state.reps[key] : defR;
+      state.reps[key] = Math.max(1, cur + delta);
+      saveState();
+      render();
+    };
+
+    window.toggleDone = function(exId, setNum, defW, isBench) {
+      const key = `${exId}_s${setNum}`;
+      state.done[key] = !state.done[key];
+      const w = state.weights[key] !== undefined ? state.weights[key] : defW;
+
+      if (isBench && state.done[key] && w > state.benchMax) {
+        state.benchMax = w;
+      }
+      if (state.done[key]) {
+        startTimer(90);
+      }
+      saveState();
+      render();
+    };
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!state.history || state.history.length === 0) {
+        list.innerHTML = `<div class="hist-item"><span>Пока нет завершённых тренировок</span><span>—</span></div>`;
+        return;
+      }
+      list.innerHTML = state.history.slice(0, 8).map(item => `
+        <div class="hist-item">
+          <span><b>День ${item.day}</b> • ${item.date}</span>
+          <span>${item.shift} (${item.setsDone}/21)</span>
+        </div>
+      `).join("");
     }
 
-    function addSetToExercise(dayKey, exId) {
-      triggerHaptic('light');
-      const sets = appState.activeSessions[dayKey][exId];
-      const last = sets[sets.length - 1] || { weight: 20, reps: 10 };
-      sets.push({ weight: last.weight, reps: last.reps, done: false });
-      saveState();
-      renderWorkoutDay(dayKey);
-    }
-
-    function removeLastSet(dayKey, exId) {
-      triggerHaptic('light');
-      const sets = appState.activeSessions[dayKey][exId];
-      if (sets.length > 1) {
-        sets.pop();
+    document.querySelectorAll(".day-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.activeDay = Number(tab.dataset.day);
         saveState();
-        renderWorkoutDay(dayKey);
-      }
-    }
+        render();
+      });
+    });
 
-    /**
-     * ============================================================================
-     * FINISH & SAVE WORKOUT TO HISTORY
-     * ============================================================================
-     */
-    function finishWorkout() {
-      const dayKey = appState.activeTab;
-      if (!PROGRAM_TEMPLATE[dayKey]) return;
+    document.querySelectorAll(".shift-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.shift = btn.dataset.shift;
+        saveState();
+        render();
+      });
+    });
 
-      const dayData = PROGRAM_TEMPLATE[dayKey];
-      const sessionData = appState.activeSessions[dayKey];
-
-      let completedSetsCount = 0;
-      let totalTonnage = 0;
-      let benchBestToday = null;
-      const exerciseSummaries = [];
-
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      const dayData = PROGRAM[state.activeDay];
+      let setsDone = 0;
       dayData.exercises.forEach(ex => {
-        const sets = sessionData[ex.id] || [];
-        const completedSets = sets.filter(s => s.done);
-        // If user didn't tick checkmarks, take all sets as completed when pressing Finish
-        const effectiveSets = completedSets.length > 0 ? completedSets : sets;
-
-        if (effectiveSets.length > 0) {
-          completedSetsCount += effectiveSets.length;
-          let topSet = effectiveSets[0];
-
-          effectiveSets.forEach(s => {
-            totalTonnage += (Number(s.weight) || 0) * (Number(s.reps) || 0);
-            if ((Number(s.weight) || 0) >= (Number(topSet.weight) || 0)) {
-              topSet = s;
-            }
-          });
-
-          if (ex.isMainBench) {
-            benchBestToday = `${topSet.weight} кг × ${topSet.reps}`;
-            if (topSet.weight > appState.maxBench) {
-              appState.maxBench = topSet.weight;
-            }
-          }
-
-          const summaryStr = `${topSet.weight} кг × ${topSet.reps}`;
-          appState.lastPerformance[ex.id] = {
-            summary: summaryStr,
-            sets: effectiveSets.map(s => ({ weight: s.weight, reps: s.reps }))
-          };
-
-          exerciseSummaries.push({
-            name: ex.name,
-            best: summaryStr,
-            setsCount: effectiveSets.length
-          });
+        for (let s = 1; s <= 3; s++) {
+          const key = `${ex.id}_s${s}`;
+          if (state.done[key]) setsDone++;
+          state.done[key] = false; // сбрасываем галочки для следующего цикла, веса сохраняются
         }
       });
 
-      const shiftLabels = {
-        after_shift: 'После смены',
-        day_off: 'Выходной',
-        before_shift: 'Перед сменой'
-      };
-
-      const logEntry = {
-        id: Date.now(),
-        date: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
-        dayKey: dayKey,
-        dayTitle: `${dayData.badge.split('•')[0].trim()}: ${dayData.title}`,
-        shiftLabel: shiftLabels[appState.shiftStatus] || 'Выходной',
-        tonnage: Math.round(totalTonnage),
-        benchBest: benchBestToday,
-        exercises: exerciseSummaries
-      };
-
-      appState.history.unshift(logEntry);
-
-      // Reset checkmarks for next cycle while keeping updated weights
-      delete appState.activeSessions[dayKey];
-      ensureDaySession(dayKey);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+      state.history.unshift({
+        day: state.activeDay,
+        date: dateStr,
+        shift: state.shift,
+        setsDone
+      });
 
       saveState();
-      renderDashboard();
-      triggerHaptic('success');
-      showToast('Тренировка сохранена в историю!', '💪');
-      switchTab('history');
-    }
-
-    /**
-     * ============================================================================
-     * RENDER HISTORY & BACKUP TOOLS
-     * ============================================================================
-     */
-    function renderHistory() {
-      document.getElementById('statTotalWorkouts').textContent = appState.history.length;
-      document.getElementById('statMaxBench').textContent = `${appState.maxBench} кг`;
-      document.getElementById('statBodyWeight').textContent = `${Number(appState.bodyWeight).toFixed(1)} кг`;
-
-      const listEl = document.getElementById('historyList');
-      if (!appState.history || appState.history.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 text-center">
-            <div class="text-2xl mb-2">🏋️‍♂️</div>
-            <div class="text-sm font-bold text-gray-300">Пока нет завершённых тренировок</div>
-            <p class="text-xs text-gray-500 mt-1">Отметь подходы в Днях 1–3 и нажми «Завершить тренировку», чтобы фиксировать прогресс к 100 кг.</p>
-          </div>
-        `;
-        return;
+      render();
+      if (tg && tg.showAlert) {
+        tg.showAlert(`День ${state.activeDay} зафиксирован (${setsDone}/21 подходов). Рабочие веса сохранены на следующий цикл.`);
       }
+    });
 
-      listEl.innerHTML = appState.history.map(item => `
-        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-3.5">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div>
-              <div class="text-xs font-extrabold text-white">${item.dayTitle}</div>
-              <div class="text-[11px] text-gray-400 mt-0.5">${item.date} в ${item.time} • <span class="text-gray-300">${item.shiftLabel}</span></div>
-            </div>
-            <div class="text-right">
-              <div class="font-mono text-xs font-bold text-success">${item.tonnage.toLocaleString('ru-RU')} кг</div>
-              <div class="text-[10px] text-gray-500">тоннаж</div>
-            </div>
-          </div>
+    let timerInt = null;
+    let timeLeft = 0;
+    const timerBtn = document.getElementById("timerBtn");
 
-          ${item.benchBest ? `
-            <div class="mb-2 px-2.5 py-1.5 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-between text-xs">
-              <span class="text-gray-200 font-medium">🔥 Жим штанги лёжа:</span>
-              <span class="font-mono font-extrabold text-accent">${item.benchBest}</span>
-            </div>
-          ` : ''}
-
-          <div class="space-y-1 border-t border-borderSubtle/60 pt-2">
-            ${item.exercises.map(ex => `
-              <div class="flex justify-between text-[11px]">
-                <span class="text-gray-400 truncate pr-2">${ex.name} (${ex.setsCount}×)</span>
-                <span class="font-mono text-gray-200 font-semibold shrink-0">${ex.best}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function copySummaryReport() {
-      triggerHaptic('light');
-      const latest = appState.history[0];
-      let text = `🏋️ FullBody 24/72 — Прогресс к 100 кг\n`;
-      text += `🎯 Макс. жим лёжа: ${appState.maxBench} кг | Вес: ${appState.bodyWeight} кг\n`;
-      if (latest) {
-        text += `\n📅 Последняя: ${latest.date} (${latest.dayTitle})\n`;
-        text += `🛡️ График: ${latest.shiftLabel} | Тоннаж: ${latest.tonnage} кг\n`;
-        latest.exercises.forEach(e => {
-          text += `• ${e.name}: ${e.best}\n`;
-        });
-      }
-
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Отчёт скопирован в буфер обмена', '📋');
-      } catch (e) {
-        showToast('Не удалось скопировать', '⚠️');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function exportBackupJSON() {
-      triggerHaptic('light');
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
-      const dlAnchor = document.createElement('a');
-      dlAnchor.setAttribute('href', dataStr);
-      dlAnchor.setAttribute('download', `fullbody100_backup_${new Date().toISOString().slice(0, 10)}.json`);
-      document.body.appendChild(dlAnchor);
-      dlAnchor.click();
-      document.body.removeChild(dlAnchor);
-      showToast('Файл резервной копии скачан', '💾');
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (imported && typeof imported === 'object') {
-            appState = { ...appState, ...imported };
-            saveState();
-            renderDashboard();
-            switchTab(appState.activeTab || 'day1');
-            showToast('Данные успешно восстановлены!', '✅');
+    function startTimer(sec) {
+      clearInterval(timerInt);
+      timeLeft = sec;
+      timerBtn.classList.add("running");
+      timerBtn.textContent = `⏱ ${timeLeft} с`;
+      timerInt = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+          clearInterval(timerInt);
+          timerBtn.classList.remove("running");
+          timerBtn.textContent = "⏱ Готов!";
+          if (tg && tg.HapticFeedback) {
+            tg.HapticFeedback.notificationOccurred("success");
           }
-        } catch (err) {
-          showToast('Ошибка чтения файла JSON', '⚠️');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    /**
-     * ============================================================================
-     * REST TIMER WITH WEB AUDIO BEEP & VIBRATION
-     * ============================================================================
-     */
-    let timerSecondsLeft = 90;
-    let timerRunning = false;
-    let timerInterval = null;
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateTimerUI() {
-      document.getElementById('timerCountdown').textContent = formatTime(timerSecondsLeft);
-      const box = document.getElementById('timerDisplayBox');
-      const label = document.getElementById('timerStatusLabel');
-      const playIcon = document.getElementById('playIcon');
-      const pauseIcon = document.getElementById('pauseIcon');
-
-      if (timerRunning) {
-        box.classList.add('timer-active-ring', 'border-accent');
-        label.textContent = 'Идёт отдых';
-        label.classList.add('text-accent');
-        playIcon.classList.add('hidden');
-        pauseIcon.classList.remove('hidden');
-      } else {
-        box.classList.remove('timer-active-ring', 'border-accent');
-        label.textContent = timerSecondsLeft === 0 ? 'В бой!' : 'Отдых';
-        label.classList.remove('text-accent');
-        playIcon.classList.remove('hidden');
-        pauseIcon.classList.add('hidden');
-      }
-    }
-
-    function startRestTimer(seconds) {
-      triggerHaptic('light');
-      clearInterval(timerInterval);
-      timerSecondsLeft = seconds;
-      timerRunning = true;
-      updateTimerUI();
-
-      timerInterval = setInterval(() => {
-        if (timerSecondsLeft > 0) {
-          timerSecondsLeft--;
-          updateTimerUI();
+          setTimeout(() => {
+            if (!timerInt) timerBtn.textContent = "⏱ 90 сек";
+          }, 2500);
         } else {
-          clearInterval(timerInterval);
-          timerRunning = false;
-          updateTimerUI();
-          playTimerDoneAlert();
+          timerBtn.textContent = `⏱ ${timeLeft} с`;
         }
       }, 1000);
     }
 
-    function toggleTimerPause() {
-      triggerHaptic('light');
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        updateTimerUI();
+    timerBtn.addEventListener("click", () => {
+      if (timeLeft > 0) {
+        clearInterval(timerInt);
+        timerInt = null;
+        timeLeft = 0;
+        timerBtn.classList.remove("running");
+        timerBtn.textContent = "⏱ 90 сек";
       } else {
-        if (timerSecondsLeft <= 0) timerSecondsLeft = 90;
-        startRestTimer(timerSecondsLeft);
+        startTimer(90);
       }
-    }
-
-    function addTimerSeconds(extra) {
-      triggerHaptic('light');
-      timerSecondsLeft += extra;
-      updateTimerUI();
-    }
-
-    function playTimerDoneAlert() {
-      triggerHaptic('success');
-      showToast('Время отдыха вышло — пора к снаряду!', '⏱️');
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(880, ctx.currentTime);
-          osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.15, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.45);
-        }
-      } catch (e) {}
-    }
-
-    /**
-     * ============================================================================
-     * MODALS & TOAST HELPERS
-     * ============================================================================
-     */
-    let activeNoteExId = null;
-
-    function openModal(id) {
-      triggerHaptic('light');
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function adjustModalInput(inputId, delta) {
-      triggerHaptic('light');
-      const inp = document.getElementById(inputId);
-      const val = Math.max(0, (parseFloat(inp.value) || 0) + delta);
-      inp.value = Math.round(val * 10) / 10;
-    }
-
-    function openMaxBenchModal() {
-      document.getElementById('maxBenchInput').value = appState.maxBench;
-      openModal('maxBenchModal');
-    }
-
-    function saveMaxBench() {
-      const val = parseFloat(document.getElementById('maxBenchInput').value);
-      if (!isNaN(val) && val > 0) {
-        appState.maxBench = val;
-        saveState();
-        renderDashboard();
-        showToast(`Максимум обновлён: ${val} кг`, '🎯');
-      }
-      closeModal('maxBenchModal');
-    }
-
-    function openWeightModal() {
-      document.getElementById('bodyWeightInput').value = appState.bodyWeight;
-      openModal('weightModal');
-    }
-
-    function saveBodyWeight() {
-      const val = parseFloat(document.getElementById('bodyWeightInput').value);
-      if (!isNaN(val) && val > 30) {
-        appState.bodyWeight = val;
-        saveState();
-        renderDashboard();
-        if (appState.activeTab === 'history') renderHistory();
-        showToast(`Собственный вес: ${val.toFixed(1)} кг`, '⚖️');
-      }
-      closeModal('weightModal');
-    }
-
-    function roundTo2_5(num) {
-      return Math.round(num / 2.5) * 2.5;
-    }
-
-    function openBenchCalcModal() {
-      const maxB = Number(appState.maxBench) || 92.5;
-      document.getElementById('calcBaseMax').textContent = `${maxB} кг`;
-
-      const scheme = [
-        { label: 'Разминка 1 (пустой гриф)', weight: 20, reps: '12–15 повт', badge: 'Суставы' },
-        { label: 'Разминка 2 (~55%)', weight: Math.max(40, roundTo2_5(maxB * 0.55)), reps: '8 повт', badge: 'Разогрев' },
-        { label: 'Разминка 3 (~72%)', weight: roundTo2_5(maxB * 0.72), reps: '4 повт', badge: 'Подводка' },
-        { label: 'Потенциация (~82%)', weight: roundTo2_5(maxB * 0.82), reps: '1–2 повт', badge: 'ЦНС' },
-        { label: 'Рабочие 3×5–6 (~87–90%)', weight: roundTo2_5(maxB * 0.88), reps: '3 × 5–6', badge: 'Работа', highlight: true }
-      ];
-
-      document.getElementById('benchCalcRows').innerHTML = scheme.map(row => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl border ${row.highlight ? 'bg-accent/15 border-accent/50' : 'bg-bgMain border-borderSubtle'}">
-          <div>
-            <div class="font-bold text-white">${row.label}</div>
-            <div class="text-[10px] text-gray-400">${row.badge} • ${row.reps}</div>
-          </div>
-          <div class="font-mono text-sm font-extrabold ${row.highlight ? 'text-accent' : 'text-gray-200'}">${row.weight} кг</div>
-        </div>
-      `).join('');
-
-      openModal('benchCalcModal');
-    }
-
-    function openNoteModal(exId, exName) {
-      activeNoteExId = exId;
-      document.getElementById('noteModalTitle').textContent = exName;
-      document.getElementById('noteModalInput').value = appState.notes[exId] || '';
-      openModal('noteModal');
-    }
-
-    function saveExerciseNote() {
-      if (activeNoteExId) {
-        appState.notes[activeNoteExId] = document.getElementById('noteModalInput').value.trim();
-        saveState();
-        renderWorkoutDay(appState.activeTab);
-        showToast('Заметка сохранена', '📝');
-      }
-      closeModal('noteModal');
-    }
-
-    let toastTimeout = null;
-    function showToast(msg, icon = '✅') {
-      const banner = document.getElementById('toastBanner');
-      document.getElementById('toastMessage').textContent = msg;
-      document.getElementById('toastIcon').textContent = icon;
-      banner.classList.remove('opacity-0', '-translate-y-2');
-      banner.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        banner.classList.remove('opacity-100', 'translate-y-0');
-        banner.classList.add('opacity-0', '-translate-y-2');
-      }, 2600);
-    }
-
-    /**
-     * ============================================================================
-     * BOOTSTRAP APP
-     * ============================================================================
-     */
-    window.addEventListener('DOMContentLoaded', () => {
-      if (tg) {
-        try {
-          tg.ready();
-          tg.expand();
-          if (tg.setHeaderColor) tg.setHeaderColor('#0d0f12');
-          if (tg.setBackgroundColor) tg.setBackgroundColor('#0d0f12');
-        } catch (e) {}
-      }
-
-      loadState(() => {
-        renderDashboard();
-        updateTimerUI();
-        switchTab(appState.activeTab || 'day1');
-      });
     });
+
+    loadState();
+    render();
   </script>
 </body>
 </html>
