@@ -27,7 +27,7 @@
 
     body {
       margin: 0;
-      padding: 14px 14px 96px;
+      padding: 14px 14px 104px;
       background: var(--bg);
       color: var(--text);
     }
@@ -49,7 +49,7 @@
     }
 
     .title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -123,7 +123,6 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .shift-btn.active {
@@ -136,7 +135,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .day-tab {
@@ -147,7 +146,6 @@
       padding: 10px 6px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .day-tab.active {
@@ -213,19 +211,34 @@
       margin-top: 3px;
     }
 
-    .ex-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: #1e2433;
-      color: #d1d5db;
-      white-space: nowrap;
+    .ex-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
     }
 
-    .ex-card.priority .ex-tag {
-      background: rgba(124, 58, 237, 0.25);
+    .swap-btn, .del-btn {
+      border: 1px solid #2b3347;
+      background: #1a2030;
+      color: #d1d5db;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .swap-btn {
+      border-color: rgba(124, 58, 237, 0.45);
       color: #ddd6fe;
+      background: rgba(124, 58, 237, 0.16);
+    }
+
+    .del-btn {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
     }
 
     .sets-list {
@@ -236,7 +249,7 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 36px 1fr 1fr 40px;
+      grid-template-columns: 32px 1fr 1fr 38px;
       align-items: center;
       gap: 6px;
       background: #0d1017;
@@ -302,6 +315,153 @@
       color: #052e16;
     }
 
+    .roster-tools {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .add-ex-btn {
+      background: #171c2b;
+      border: 1px dashed rgba(124, 58, 237, 0.6);
+      color: #ddd6fe;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-day-btn {
+      background: #151924;
+      border: 1px solid #262e40;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Модальное окно замены / добавления */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #141926;
+      border-top: 1px solid #2b344b;
+      border-radius: 20px 20px 0 0;
+      padding: 16px 14px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .modal-close {
+      background: #22293a;
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .group-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .g-tab {
+      background: #0e121b;
+      border: 1px solid #242c3f;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .g-tab.active {
+      background: rgba(124, 58, 237, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .opt-item {
+      background: #0d1017;
+      border: 1px solid #202738;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .opt-item:active {
+      border-color: var(--accent);
+      background: #171429;
+    }
+
+    .opt-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f3f4f6;
+    }
+
+    .opt-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .opt-rec {
+      font-size: 11px;
+      font-weight: 800;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -347,7 +507,7 @@
     }
 
     .history-box {
-      margin-top: 14px;
+      margin-top: 10px;
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 14px;
@@ -380,7 +540,7 @@
   <div class="header">
     <div class="title-row">
       <div class="title">Протокол: Тоджи Фушигуро</div>
-      <div class="badge">3×7 • Фулбоди</div>
+      <div class="badge">Гибкий состав</div>
     </div>
 
     <div class="goal-box">
@@ -411,12 +571,17 @@
     </div>
     <div class="day-tab" data-day="3">
       <span class="d-num">День 3</span>
-      <span class="d-sub">Гантели + Баланс</span>
+      <span class="d-sub">Гантели + Взрыв</span>
     </div>
   </div>
 
   <div class="day-note" id="dayNote"></div>
   <div id="exercisesContainer"></div>
+
+  <div class="roster-tools">
+    <button class="add-ex-btn" id="openAddModalBtn">+ Добавить упражнение</button>
+    <button class="reset-day-btn" id="resetDayBtn">↺ Сбросить день</button>
+  </div>
 
   <div class="history-box">
     <div class="history-title">Журнал выполненных сессий</div>
@@ -428,6 +593,18 @@
     <button class="finish-btn" id="finishBtn">Завершить тренировку</button>
   </div>
 
+  <!-- Модальное окно замен и добавления -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Выбор замены</div>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+      <div class="group-tabs" id="modalGroupTabs" style="display:none;"></div>
+      <div id="modalOptionsList"></div>
+    </div>
+  </div>
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
@@ -435,41 +612,94 @@
       tg.expand();
     }
 
-    const PROGRAM = {
+    // Единый каталог упражнений с коэффициентами автоподбора веса относительно твоих базовых показателей
+    // ref: 'bench' (относительно жима лёжа), 'row' (относительно тяги блока), 'leg' (относительно жима ногами), 'fixed' (базовый вес)
+    const CATALOG = {
+      // ГРУДЬ
+      bench_bar: { id: "bench_bar", group: "Грудь", name: "Жим штанги лёжа (горизонтальный)", target: "3×5–8", ref: "bench", mult: 1.0, step: 2.5, isBench: true },
+      bench_db: { id: "bench_db", group: "Грудь", name: "Жим гантелей лёжа (горизонтальный)", target: "3×8–10", ref: "bench", mult: 0.4, step: 2 },
+      incline_db: { id: "incline_db", group: "Грудь", name: "Жим гантелей под углом 45°", target: "3×8–10", ref: "bench", mult: 0.36, step: 2 },
+      hammer_chest: { id: "hammer_chest", group: "Грудь", name: "Жим в тренажёре Хаммер (сидя)", target: "3×8–10", ref: "bench", mult: 0.9, step: 5 },
+      smith_bench: { id: "smith_bench", group: "Грудь", name: "Жим в Смите (горизонтальный / угол)", target: "3×8–10", ref: "bench", mult: 0.9, step: 2.5 },
+      pec_deck: { id: "pec_deck", group: "Грудь", name: "Сведение рук в тренажёре «Бабочка»", target: "3×12–15", ref: "bench", mult: 0.65, step: 5 },
+      dips: { id: "dips", group: "Грудь", name: "Отжимания на брусьях", target: "3×8–10", ref: "fixed", base: 0, step: 5 },
+
+      // СПИНА
+      row_cable: { id: "row_cable", group: "Спина", name: "Тяга горизонтального блока к поясу", target: "3×8–12", ref: "row", mult: 1.0, step: 5 },
+      lat_pulldown: { id: "lat_pulldown", group: "Спина", name: "Тяга верхнего блока к груди", target: "3×8–10", ref: "row", mult: 1.05, step: 5 },
+      pullups: { id: "pullups", group: "Спина", name: "Подтягивания в гравитроне / свои", target: "3×8–10", ref: "fixed", base: 20, step: 5 },
+      hammer_row: { id: "hammer_row", group: "Спина", name: "Тяга в тренажёре Хаммер (рычажная)", target: "3×8–10", ref: "row", mult: 1.1, step: 5 },
+      db_row: { id: "db_row", group: "Спина", name: "Тяга гантели одной рукой в наклоне", target: "3×10", ref: "row", mult: 0.45, step: 2 },
+      pullover_cable: { id: "pullover_cable", group: "Спина", name: "Пуловер в верхнем блоке прямыми руками", target: "3×12–15", ref: "row", mult: 0.45, step: 2.5 },
+
+      // ПЛЕЧИ
+      cable_lat: { id: "cable_lat", group: "Плечи", name: "Отведения одной рукой в нижнем блоке", target: "3×12–15", ref: "fixed", base: 5, step: 2.5 },
+      kettlebell_push: { id: "kettlebell_push", group: "Плечи", name: "Швунг гири одной рукой (взрывной)", target: "3×6–8", ref: "fixed", base: 16, step: 4 },
+      shoulder_press: { id: "shoulder_press", group: "Плечи", name: "Жим сидя на плечи (гантели/тренажёр)", target: "3×10", ref: "bench", mult: 0.3, step: 2 },
+      db_lat_raise: { id: "db_lat_raise", group: "Плечи", name: "Махи гантелями в стороны", target: "3×12–15", ref: "fixed", base: 8, step: 2 },
+      rear_delt: { id: "rear_delt", group: "Плечи", name: "Отведения на заднюю дельту в тренажёре", target: "3×12–15", ref: "fixed", base: 25, step: 5 },
+      upright_row: { id: "upright_row", group: "Плечи", name: "Протяжка к подбородку в блоке / EZ", target: "3×10–12", ref: "fixed", base: 25, step: 2.5 },
+
+      // НОГИ И ЗАДНЯЯ ЦЕПЬ
+      leg_press: { id: "leg_press", group: "Ноги", name: "Жим ногами в тренажёре", target: "3×10–12", ref: "leg", mult: 1.0, step: 10 },
+      smith_squat: { id: "smith_squat", group: "Ноги", name: "Приседания в Смите / гакк-присед", target: "3×8–10", ref: "leg", mult: 0.5, step: 5 },
+      leg_ext: { id: "leg_ext", group: "Ноги", name: "Разгибание ног сидя", target: "3×10–12", ref: "leg", mult: 0.35, step: 5 },
+      hyper45: { id: "hyper45", group: "Ноги", name: "Гиперэкстензия под 45° (с блином)", target: "3×10–12", ref: "fixed", base: 20, step: 5 },
+      leg_curl_stand: { id: "leg_curl_stand", group: "Ноги", name: "Сгибание ног стоя (бицепс бедра)", target: "3×10–12", ref: "fixed", base: 20, step: 5 },
+      leg_curl_lying: { id: "leg_curl_lying", group: "Ноги", name: "Сгибание ног лёжа", target: "3×10–12", ref: "fixed", base: 30, step: 5 },
+
+      // РУКИ
+      ez_curl: { id: "ez_curl", group: "Руки", name: "Подъём EZ-штанги на бицепс", target: "3×8–10", ref: "fixed", base: 25, step: 2.5 },
+      hammer_curl: { id: "hammer_curl", group: "Руки", name: "Подъём гантелей «молотки» (предплечья)", target: "3×10", ref: "fixed", base: 14, step: 2 },
+      cable_curl: { id: "cable_curl", group: "Руки", name: "Сгибание на бицепс в нижнем блоке", target: "3×10–12", ref: "fixed", base: 20, step: 2.5 },
+      triceps_push: { id: "triceps_push", group: "Руки", name: "Разгибание на трицепс в блоке (канат/рукоять)", target: "3×10–12", ref: "fixed", base: 25, step: 2.5 },
+      french_press: { id: "french_press", group: "Руки", name: "Французский жим с EZ-штангой лёжа", target: "3×10", ref: "fixed", base: 22.5, step: 2.5 }
+    };
+
+    // Рекомендованные замены для каждой группы
+    const GROUP_SWAPS = {
+      "Грудь": ["bench_bar", "bench_db", "incline_db", "hammer_chest", "smith_bench", "pec_deck", "dips"],
+      "Спина": ["row_cable", "lat_pulldown", "pullups", "hammer_row", "db_row", "pullover_cable"],
+      "Плечи": ["cable_lat", "kettlebell_push", "shoulder_press", "db_lat_raise", "rear_delt", "upright_row"],
+      "Ноги": ["leg_press", "smith_squat", "leg_ext", "hyper45", "leg_curl_stand", "leg_curl_lying"],
+      "Руки": ["ez_curl", "hammer_curl", "cable_curl", "triceps_push", "french_press"]
+    };
+
+    const BASE_DAYS = {
       1: {
-        note: "Фокус: V-силуэт, верх груди и ширина спины. Строго по 3 рабочих подхода, 1–2 повтора в запасе.",
-        exercises: [
-          { id: "d1_incline_db", name: "Жим гантелей под углом 45°", target: "3×8–10", defaultW: 20, defaultR: 10, step: 2, priority: true },
-          { id: "d1_pullups", name: "Подтягивания в гравитроне / свои", target: "3×8–10", defaultW: 25, defaultR: 10, step: 5, priority: true },
-          { id: "d1_legpress", name: "Жим ногами в тренажёре", target: "3×10–12", defaultW: 120, defaultR: 12, step: 10, priority: false },
-          { id: "d1_legcurl_stand", name: "Сгибание ног стоя (бицепс бедра)", target: "3×10–12", defaultW: 20, defaultR: 12, step: 5, priority: false },
-          { id: "d1_ez_curl", name: "Подъём EZ-штанги на бицепс", target: "3×8–10", defaultW: 25, defaultR: 10, step: 2.5, priority: false },
-          { id: "d1_shoulder_press", name: "Жим сидя на плечи (гантели/тренажёр)", target: "3×10", defaultW: 16, defaultR: 10, step: 2, priority: false },
-          { id: "d1_row_cable", name: "Тяга горизонтального блока к поясу", target: "3×10–12", defaultW: 45, defaultR: 12, step: 5, priority: false }
+        note: "Фокус: V-силуэт, верх груди и ширина спины. Нажми «⇄ Замена», если тренажёр занят.",
+        roster: [
+          { exId: "incline_db", priority: true },
+          { exId: "pullups", priority: true },
+          { exId: "leg_press", priority: false },
+          { exId: "leg_curl_stand", priority: false },
+          { exId: "ez_curl", priority: false },
+          { exId: "shoulder_press", priority: false },
+          { exId: "row_cable", priority: false }
         ]
       },
       2: {
-        note: "Фокус: силовой жим штанги, задняя цепь (гиперэкстензия 45°) и средняя дельта в блоке.",
-        exercises: [
-          { id: "d2_bench", name: "Жим штанги лёжа (горизонтальный)", target: "3×5–8", defaultW: 50, defaultR: 8, step: 2.5, priority: true, isBench: true },
-          { id: "d2_row_cable", name: "Тяга горизонтального блока к поясу", target: "3×8–10", defaultW: 45, defaultR: 10, step: 5, priority: true },
-          { id: "d2_legext", name: "Разгибание ног сидя", target: "3×10–12", defaultW: 40, defaultR: 12, step: 5, priority: false },
-          { id: "d2_hyper45", name: "Гиперэкстензия под 45° (с блином)", target: "3×10–12", defaultW: 20, defaultR: 10, step: 5, priority: false },
-          { id: "d2_cable_lat", name: "Отведения одной рукой в нижнем блоке", target: "3×12–15", defaultW: 5, defaultR: 12, step: 2.5, priority: false },
-          { id: "d2_triceps", name: "Разгибание на трицепс в блоке / EZ", target: "3×10–12", defaultW: 25, defaultR: 12, step: 2.5, priority: false },
-          { id: "d2_hammer", name: "Подъём гантелей «молотки» (предплечья)", target: "3×10", defaultW: 14, defaultR: 10, step: 2, priority: false }
+        note: "Фокус: силовой жим штанги, гиперэкстензия 45° и средняя дельта в нижнем блоке.",
+        roster: [
+          { exId: "bench_bar", priority: true },
+          { exId: "row_cable", priority: true },
+          { exId: "leg_ext", priority: false },
+          { exId: "hyper45", priority: false },
+          { exId: "cable_lat", priority: false },
+          { exId: "triceps_push", priority: false },
+          { exId: "hammer_curl", priority: false }
         ]
       },
       3: {
-        note: "Фокус: горизонтальные гантели, вертикальная тяга и взрывная плотность без перегруза ЦНС.",
-        exercises: [
-          { id: "d3_flat_db", name: "Жим гантелей лёжа (горизонтальный)", target: "3×8–10", defaultW: 22, defaultR: 10, step: 2, priority: true },
-          { id: "d3_latpull", name: "Тяга верхнего блока к груди", target: "3×8–10", defaultW: 50, defaultR: 10, step: 5, priority: true },
-          { id: "d3_smith_squat", name: "Приседания в Смите / гакк-присед", target: "3×8–10", defaultW: 60, defaultR: 10, step: 5, priority: false },
-          { id: "d3_legcurl_lying", name: "Сгибание ног лёжа", target: "3×10–12", defaultW: 30, defaultR: 12, step: 5, priority: false },
-          { id: "d3_dips", name: "Отжимания на брусьях", target: "3×8–10", defaultW: 0, defaultR: 10, step: 5, priority: false },
-          { id: "d3_rear_delt", name: "Отведения на заднюю дельту в тренажёре", target: "3×12–15", defaultW: 25, defaultR: 15, step: 5, priority: false },
-          { id: "d3_ez_curl", name: "Подъём EZ-штанги на бицепс", target: "3×8–10", defaultW: 25, defaultR: 10, step: 2.5, priority: false }
+        note: "Фокус: горизонтальные гантели, вертикальная тяга и взрывной швунг гири.",
+        roster: [
+          { exId: "bench_db", priority: true },
+          { exId: "lat_pulldown", priority: true },
+          { exId: "smith_squat", priority: false },
+          { exId: "leg_curl_lying", priority: false },
+          { exId: "dips", priority: false },
+          { exId: "kettlebell_push", priority: false },
+          { exId: "ez_curl", priority: false }
         ]
       }
     };
@@ -479,11 +709,20 @@
       activeDay: 2,
       shift: "Свежий / Отдых",
       benchMax: 50,
+      rosters: null,
       weights: {},
       reps: {},
       done: {},
       history: []
     };
+
+    function cloneBaseRosters() {
+      return {
+        1: JSON.parse(JSON.stringify(BASE_DAYS[1].roster)),
+        2: JSON.parse(JSON.stringify(BASE_DAYS[2].roster)),
+        3: JSON.parse(JSON.stringify(BASE_DAYS[3].roster))
+      };
+    }
 
     function loadState() {
       try {
@@ -493,6 +732,9 @@
           state = { ...state, ...parsed };
         }
       } catch (e) {}
+      if (!state.rosters) {
+        state.rosters = cloneBaseRosters();
+      }
     }
 
     function saveState() {
@@ -502,6 +744,36 @@
           tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
       } catch (e) {}
+    }
+
+    // Расчёт рекомендованного рабочего веса относительно твоих сохранённых весов
+    function getRecommendedWeight(exId) {
+      const ex = CATALOG[exId];
+      if (!ex) return 10;
+
+      // Если пользователь уже делал это упражнение раньше — берём его последний вес
+      const savedS1 = state.weights[`${exId}_s1`];
+      if (savedS1 !== undefined) return savedS1;
+
+      if (ex.ref === "fixed") return ex.base;
+
+      let anchor = 50;
+      if (ex.ref === "bench") {
+        anchor = state.weights["bench_bar_s1"] || state.benchMax || 50;
+      } else if (ex.ref === "row") {
+        anchor = state.weights["row_cable_s1"] || 45;
+      } else if (ex.ref === "leg") {
+        anchor = state.weights["leg_press_s1"] || 120;
+      }
+
+      const raw = anchor * ex.mult;
+      const step = ex.step || 2.5;
+      return Math.max(step, Math.round(raw / step) * step);
+    }
+
+    function getDefaultReps(ex) {
+      const match = ex.target.match(/×(\d+)/);
+      return match ? Number(match[1]) : 10;
     }
 
     function updateBenchHeader() {
@@ -520,37 +792,44 @@
         btn.classList.toggle("active", btn.dataset.shift === state.shift);
       });
 
-      const dayData = PROGRAM[state.activeDay];
-      document.getElementById("dayNote").textContent = dayData.note;
+      document.getElementById("dayNote").textContent = BASE_DAYS[state.activeDay].note;
 
       const container = document.getElementById("exercisesContainer");
       container.innerHTML = "";
 
-      dayData.exercises.forEach(ex => {
+      const roster = state.rosters[state.activeDay] || [];
+
+      roster.forEach((slot, idx) => {
+        const ex = CATALOG[slot.exId];
+        if (!ex) return;
+
+        const recW = getRecommendedWeight(ex.id);
+        const defR = getDefaultReps(ex);
+
         const card = document.createElement("div");
-        card.className = "ex-card" + (ex.priority ? " priority" : "");
+        card.className = "ex-card" + (slot.priority ? " priority" : "");
 
         let setsHtml = "";
         for (let s = 1; s <= 3; s++) {
           const key = `${ex.id}_s${s}`;
-          const w = state.weights[key] !== undefined ? state.weights[key] : ex.defaultW;
-          const r = state.reps[key] !== undefined ? state.reps[key] : ex.defaultR;
+          const w = state.weights[key] !== undefined ? state.weights[key] : recW;
+          const r = state.reps[key] !== undefined ? state.reps[key] : defR;
           const isDone = !!state.done[key];
 
           setsHtml += `
             <div class="set-row ${isDone ? "done" : ""}">
               <div class="set-idx">П${s}</div>
               <div class="ctrl">
-                <button onclick="adjWeight('${ex.id}', ${s}, ${-ex.step}, ${ex.defaultW}, ${!!ex.isBench})">−</button>
+                <button onclick="adjWeight('${ex.id}', ${s}, ${-ex.step}, ${recW}, ${!!ex.isBench})">−</button>
                 <span>${w} кг</span>
-                <button onclick="adjWeight('${ex.id}', ${s}, ${ex.step}, ${ex.defaultW}, ${!!ex.isBench})">+</button>
+                <button onclick="adjWeight('${ex.id}', ${s}, ${ex.step}, ${recW}, ${!!ex.isBench})">+</button>
               </div>
               <div class="ctrl">
-                <button onclick="adjReps('${ex.id}', ${s}, -1, ${ex.defaultR})">−</button>
+                <button onclick="adjReps('${ex.id}', ${s}, -1, ${defR})">−</button>
                 <span>${r} повт</span>
-                <button onclick="adjReps('${ex.id}', ${s}, 1, ${ex.defaultR})">+</button>
+                <button onclick="adjReps('${ex.id}', ${s}, 1, ${defR})">+</button>
               </div>
-              <button class="check-btn" onclick="toggleDone('${ex.id}', ${s}, ${ex.defaultW}, ${!!ex.isBench})">✓</button>
+              <button class="check-btn" onclick="toggleDone('${ex.id}', ${s}, ${recW}, ${!!ex.isBench})">✓</button>
             </div>
           `;
         }
@@ -559,9 +838,12 @@
           <div class="ex-head">
             <div>
               <div class="ex-name">${ex.name}</div>
-              <div class="ex-meta">План: ${ex.target} • Шаг: ${ex.step} кг</div>
+              <div class="ex-meta">${ex.group} • План: ${ex.target} • 3 подхода</div>
             </div>
-            <div class="ex-tag">${ex.priority ? "ОСНОВА • 3 ПОДХ." : "3 ПОДХ."}</div>
+            <div class="ex-actions">
+              <button class="swap-btn" onclick="openSwapModal(${idx})">⇄ Замена</button>
+              <button class="del-btn" onclick="removeExercise(${idx})">✕</button>
+            </div>
           </div>
           <div class="sets-list">${setsHtml}</div>
         `;
@@ -572,13 +854,12 @@
       updateBenchHeader();
     }
 
-    window.adjWeight = function(exId, setNum, delta, defW, isBench) {
+    window.adjWeight = function(exId, setNum, delta, recW, isBench) {
       const key = `${exId}_s${setNum}`;
-      const cur = state.weights[key] !== undefined ? state.weights[key] : defW;
+      const cur = state.weights[key] !== undefined ? state.weights[key] : recW;
       const next = Math.max(0, Math.round((cur + delta) * 10) / 10);
       state.weights[key] = next;
 
-      // Синхронизируем следующие подходы этого упражнения, если они ещё не отмечены
       for (let s = setNum + 1; s <= 3; s++) {
         const nextKey = `${exId}_s${s}`;
         if (!state.done[nextKey]) {
@@ -601,10 +882,10 @@
       render();
     };
 
-    window.toggleDone = function(exId, setNum, defW, isBench) {
+    window.toggleDone = function(exId, setNum, recW, isBench) {
       const key = `${exId}_s${setNum}`;
       state.done[key] = !state.done[key];
-      const w = state.weights[key] !== undefined ? state.weights[key] : defW;
+      const w = state.weights[key] !== undefined ? state.weights[key] : recW;
 
       if (isBench && state.done[key] && w > state.benchMax) {
         state.benchMax = w;
@@ -616,6 +897,121 @@
       render();
     };
 
+    window.removeExercise = function(idx) {
+      const roster = state.rosters[state.activeDay];
+      if (roster.length <= 1) return;
+      roster.splice(idx, 1);
+      saveState();
+      render();
+    };
+
+    // Логика модального окна (Замена и Добавление)
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalGroupTabs = document.getElementById("modalGroupTabs");
+    const modalOptionsList = document.getElementById("modalOptionsList");
+
+    let modalMode = "swap"; // 'swap' | 'add'
+    let swapSlotIdx = 0;
+    let selectedAddGroup = "Грудь";
+
+    window.openSwapModal = function(idx) {
+      modalMode = "swap";
+      swapSlotIdx = idx;
+      const currentSlot = state.rosters[state.activeDay][idx];
+      const currentEx = CATALOG[currentSlot.exId];
+
+      modalTitle.textContent = `Замена (${currentEx.group})`;
+      modalGroupTabs.style.display = "none";
+
+      const candidates = GROUP_SWAPS[currentEx.group] || Object.keys(CATALOG);
+      renderModalOptions(candidates, currentEx.id);
+      modalBackdrop.classList.add("open");
+    };
+
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      modalMode = "add";
+      modalTitle.textContent = "Добавить упражнение (3 подхода)";
+      modalGroupTabs.style.display = "flex";
+      renderGroupTabs();
+      renderModalOptions(GROUP_SWAPS[selectedAddGroup], null);
+      modalBackdrop.classList.add("open");
+    });
+
+    function renderGroupTabs() {
+      const groups = Object.keys(GROUP_SWAPS);
+      modalGroupTabs.innerHTML = groups.map(g => `
+        <button class="g-tab ${g === selectedAddGroup ? "active" : ""}" onclick="selectAddGroup('${g}')">${g}</button>
+      `).join("");
+    }
+
+    window.selectAddGroup = function(group) {
+      selectedAddGroup = group;
+      renderGroupTabs();
+      renderModalOptions(GROUP_SWAPS[group], null);
+    };
+
+    function renderModalOptions(idList, excludeId) {
+      modalOptionsList.innerHTML = idList
+        .filter(id => id !== excludeId)
+        .map(id => {
+          const ex = CATALOG[id];
+          const recW = getRecommendedWeight(id);
+          return `
+            <div class="opt-item" onclick="applyOption('${id}')">
+              <div>
+                <div class="opt-name">${ex.name}</div>
+                <div class="opt-sub">План: ${ex.target} • 3 рабочих подхода</div>
+              </div>
+              <div class="opt-rec">Старт: ${recW} кг</div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    window.applyOption = function(newExId) {
+      const recW = getRecommendedWeight(newExId);
+      const defR = getDefaultReps(CATALOG[newExId]);
+
+      // Инициализируем 3 подхода с рекомендованным весом
+      for (let s = 1; s <= 3; s++) {
+        const key = `${newExId}_s${s}`;
+        if (state.weights[key] === undefined) state.weights[key] = recW;
+        if (state.reps[key] === undefined) state.reps[key] = defR;
+      }
+
+      if (modalMode === "swap") {
+        const oldSlot = state.rosters[state.activeDay][swapSlotIdx];
+        state.rosters[state.activeDay][swapSlotIdx] = {
+          exId: newExId,
+          priority: oldSlot.priority
+        };
+      } else {
+        state.rosters[state.activeDay].push({
+          exId: newExId,
+          priority: false
+        });
+      }
+
+      modalBackdrop.classList.remove("open");
+      saveState();
+      render();
+    };
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("resetDayBtn").addEventListener("click", () => {
+      state.rosters[state.activeDay] = JSON.parse(JSON.stringify(BASE_DAYS[state.activeDay].roster));
+      saveState();
+      render();
+    });
+
     function renderHistory() {
       const list = document.getElementById("historyList");
       if (!state.history || state.history.length === 0) {
@@ -625,7 +1021,7 @@
       list.innerHTML = state.history.slice(0, 8).map(item => `
         <div class="hist-item">
           <span><b>День ${item.day}</b> • ${item.date}</span>
-          <span>${item.shift} (${item.setsDone}/21)</span>
+          <span>${item.shift} (${item.setsDone}/${item.totalSets || 21})</span>
         </div>
       `).join("");
     }
@@ -647,13 +1043,15 @@
     });
 
     document.getElementById("finishBtn").addEventListener("click", () => {
-      const dayData = PROGRAM[state.activeDay];
+      const roster = state.rosters[state.activeDay] || [];
       let setsDone = 0;
-      dayData.exercises.forEach(ex => {
+      const totalSets = roster.length * 3;
+
+      roster.forEach(slot => {
         for (let s = 1; s <= 3; s++) {
-          const key = `${ex.id}_s${s}`;
+          const key = `${slot.exId}_s${s}`;
           if (state.done[key]) setsDone++;
-          state.done[key] = false; // сбрасываем галочки для следующего цикла, веса сохраняются
+          state.done[key] = false;
         }
       });
 
@@ -663,13 +1061,14 @@
         day: state.activeDay,
         date: dateStr,
         shift: state.shift,
-        setsDone
+        setsDone,
+        totalSets
       });
 
       saveState();
       render();
       if (tg && tg.showAlert) {
-        tg.showAlert(`День ${state.activeDay} зафиксирован (${setsDone}/21 подходов). Рабочие веса сохранены на следующий цикл.`);
+        tg.showAlert(`День ${state.activeDay} зафиксирован (${setsDone}/${totalSets} подходов). Все веса сохранены.`);
       }
     });
 
